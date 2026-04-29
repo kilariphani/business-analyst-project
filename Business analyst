@@ -1,0 +1,60 @@
+SELECT * 
+FROM orders;
+SELECT 
+    SUM(Sales) AS Total_Sales,
+    SUM(Profit) AS Total_Profit
+FROM orders;
+SELECT 
+    Region,
+    SUM(Sales) AS Total_Sales
+FROM orders
+GROUP BY Region
+ORDER BY Total_Sales DESC;
+SELECT 
+    Category,
+    SUM(Profit) AS Total_Profit
+FROM orders
+GROUP BY Category
+ORDER BY Total_Profit DESC;
+SELECT 
+    DATE_FORMAT(Order_Date, '%Y-%m') AS Month,
+    SUM(Sales) AS Monthly_Sales
+FROM orders
+GROUP BY Month
+ORDER BY Month;
+SELECT 
+    Customer_Name,
+    SUM(Sales) AS Total_Sales
+FROM orders
+GROUP BY Customer_Name
+ORDER BY Total_Sales DESC
+LIMIT 10;
+SELECT 
+    Product_Name,
+    SUM(Profit) AS Total_Profit
+FROM orders
+GROUP BY Product_Name
+HAVING Total_Profit < 0
+ORDER BY Total_Profit;
+SELECT 
+    Discount,
+    SUM(Profit) AS Total_Profit
+FROM orders
+GROUP BY Discount
+ORDER BY Discount DESC;
+SELECT 
+    Customer_Name,
+    SUM(Sales) AS Total_Spent,
+    CASE 
+        WHEN SUM(Sales) > 10000 THEN 'High Value'
+        WHEN SUM(Sales) BETWEEN 5000 AND 10000 THEN 'Medium Value'
+        ELSE 'Low Value'
+    END AS Customer_Type
+FROM orders
+GROUP BY Customer_Name;
+SELECT 
+    Region,
+    SUM(Profit) AS Total_Profit
+FROM orders
+GROUP BY Region
+HAVING Total_Profit < 0;
